@@ -2,7 +2,7 @@
   "id": "FEAT-006",
   "type": "feat",
   "description": "Create all queued Jobs (for background processing), Console Commands (for cron scheduling), and Event/Listener pairs. This implements the queue-based processing architecture and scheduled automation.",
-  "status": "pending",
+  "status": "completed",
   "steps": [
     "Create app/Jobs/CrawlSourceJob.php: dispatched per source, calls CrawlerService, handles retries (3 attempts, exponential backoff), logs results",
     "Create app/Jobs/ProcessNotificationJob.php: takes raw notification, calls AiProcessorService, runs DuplicateDetectorService, stores ProcessedNotification",
@@ -37,5 +37,5 @@
     "find app/Listeners -name '*.php' | xargs -I {} php -l {}"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "All 18 PHP files created and pass syntax check. Jobs use app() to resolve services. Console Kernel registers all 6 commands and schedules them. Events use Dispatchable+SerializesModels. Listeners LogNotificationProcessed and LogNotificationDelivered implement ShouldQueue for async logging."
 }
