@@ -44,11 +44,14 @@ class WebCrawler
             $exists = RawNotification::where('url_hash', $urlHash)->exists();
 
             if (! $exists) {
+                $rawContent = $this->fetchPageContent($link);
+
                 RawNotification::create([
                     'source_id' => $source->id,
                     'crawl_log_id' => $crawlLog->id,
                     'url' => $link,
                     'url_hash' => $urlHash,
+                    'raw_content' => $rawContent,
                     'content_type' => 'html',
                     'status' => 'pending',
                 ]);
@@ -133,5 +136,27 @@ class WebCrawler
         ];
 
         return stream_context_create($options);
+    }
+
+    private function fetchPageContent(string $url): string
+    {
+        $context = $this->createHttpContext();
+        $content = @file_get_contents($url, false, $context);
+
+        if ($content === false) {
+            return '';
+        }
+
+        // Strip HTML tags but preserve text content for AI processing
+        $text = strip_tags($content);
+        $text = preg_replace('/\s+/', ' ', $text);
+        $text = trim($text);
+
+        // If text extraction yields nothing useful, store raw HTML
+        if (empty($text)) {
+            return $content;
+        }
+
+        return $content;
     }
 }

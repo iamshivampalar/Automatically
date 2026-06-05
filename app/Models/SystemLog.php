@@ -16,10 +16,12 @@ class SystemLog extends Model
         'category',
         'message',
         'context',
+        'created_at',
     ];
 
     protected $casts = [
         'context' => 'array',
+        'created_at' => 'datetime',
     ];
 
     public function scopeByLevel($query, string $level)
@@ -44,6 +46,7 @@ class SystemLog extends Model
             'category' => $category,
             'message' => $message,
             'context' => $context,
+            'created_at' => now(),
         ]);
     }
 }

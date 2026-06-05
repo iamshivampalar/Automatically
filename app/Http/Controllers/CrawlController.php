@@ -31,7 +31,7 @@ class CrawlController extends Controller
 
     public function trigger(Source $source)
     {
-        dispatch(new \App\Jobs\CrawlSourceJob($source->id));
+        dispatch(new \App\Jobs\CrawlSourceJob($source));
 
         return redirect()->back()->with('success', 'Crawl triggered for source: ' . $source->name);
     }

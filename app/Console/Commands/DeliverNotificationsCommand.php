@@ -21,6 +21,7 @@ class DeliverNotificationsCommand extends Command
         $count = $notifications->count();
 
         foreach ($notifications as $notification) {
+            $notification->update(['status' => 'delivering']);
             DeliverNotificationJob::dispatch($notification);
         }
 

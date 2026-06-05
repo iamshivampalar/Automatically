@@ -85,7 +85,6 @@ class ProcessedNotification extends Model
 
     public function scopeReadyForDelivery($query)
     {
-        return $query->where('status', 'approved')
-            ->where('status', '!=', 'delivered');
+        return $query->where('status', 'approved');
     }
 }

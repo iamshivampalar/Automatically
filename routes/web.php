@@ -21,41 +21,59 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Dashboard
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+// Admin login route (outside auth middleware)
+Route::match(['get', 'post'], 'admin/login', function () {
+    // Handled by AdminAuthentication middleware
+    return redirect('/');
+})->name('admin.login');
 
-// Sources
-Route::resource('sources', SourceController::class);
-Route::post('sources/{source}/enable', [SourceController::class, 'enable'])->name('sources.enable');
-Route::post('sources/{source}/disable', [SourceController::class, 'disable'])->name('sources.disable');
-Route::post('sources/{source}/test', [SourceController::class, 'test'])->name('sources.test');
+// All admin routes protected by AdminAuthentication middleware
+Route::middleware(['admin.auth'])->group(function () {
+    // Dashboard
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-// Crawl
-Route::get('crawls', [CrawlController::class, 'index'])->name('crawls.index');
-Route::get('crawls/{crawl}', [CrawlController::class, 'show'])->name('crawls.show');
-Route::post('crawls/trigger/{source}', [CrawlController::class, 'trigger'])->name('crawls.trigger');
+    // Sources
+    Route::resource('sources', SourceController::class);
+    Route::post('sources/{source}/enable', [SourceController::class, 'enable'])->name('sources.enable');
+    Route::post('sources/{source}/disable', [SourceController::class, 'disable'])->name('sources.disable');
+    Route::post('sources/{source}/test', [SourceController::class, 'test'])->name('sources.test');
 
-// Notifications
-Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
-Route::get('notifications/{notification}', [NotificationController::class, 'show'])->name('notifications.show');
-Route::get('notifications/{notification}/edit', [NotificationController::class, 'edit'])->name('notifications.edit');
-Route::put('notifications/{notification}', [NotificationController::class, 'update'])->name('notifications.update');
-Route::post('notifications/{notification}/approve', [NotificationController::class, 'approve'])->name('notifications.approve');
-Route::post('notifications/{notification}/reject', [NotificationController::class, 'reject'])->name('notifications.reject');
-Route::post('notifications/bulk-approve', [NotificationController::class, 'bulkApprove'])->name('notifications.bulk-approve');
+    // Crawl
+    Route::get('crawls', [CrawlController::class, 'index'])->name('crawls.index');
+    Route::get('crawls/{crawl}', [CrawlController::class, 'show'])->name('crawls.show');
+    Route::post('crawls/trigger/{source}', [CrawlController::class, 'trigger'])->name('crawls.trigger');
 
-// AI Providers
-Route::resource('ai-providers', AiProviderController::class);
-Route::get('ai-providers/{provider}/usage', [AiProviderController::class, 'usage'])->name('ai-providers.usage');
+    // Notifications
+    Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('notifications/{notification}', [NotificationController::class, 'show'])->name('notifications.show');
+    Route::get('notifications/{notification}/edit', [NotificationController::class, 'edit'])->name('notifications.edit');
+    Route::put('notifications/{notification}', [NotificationController::class, 'update'])->name('notifications.update');
+    Route::post('notifications/{notification}/approve', [NotificationController::class, 'approve'])->name('notifications.approve');
+    Route::post('notifications/{notification}/reject', [NotificationController::class, 'reject'])->name('notifications.reject');
+    Route::post('notifications/bulk-approve', [NotificationController::class, 'bulkApprove'])->name('notifications.bulk-approve');
 
-// Delivery
-Route::get('delivery', [DeliveryController::class, 'index'])->name('delivery.index');
-Route::get('delivery/{log}', [DeliveryController::class, 'show'])->name('delivery.show');
-Route::post('delivery/{log}/retry', [DeliveryController::class, 'retry'])->name('delivery.retry');
+    // AI Providers
+    Route::resource('ai-providers', AiProviderController::class);
+    Route::get('ai-providers/{provider}/usage', [AiProviderController::class, 'usage'])->name('ai-providers.usage');
 
-// Settings
-Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
-Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+    // Delivery
+    Route::get('delivery', [DeliveryController::class, 'index'])->name('delivery.index');
+    Route::get('delivery/{log}', [DeliveryController::class, 'show'])->name('delivery.show');
+    Route::post('delivery/{log}/retry', [DeliveryController::class, 'retry'])->name('delivery.retry');
 
-// System Logs
-Route::get('logs', [SystemLogController::class, 'index'])->name('logs.index');
+    // Settings
+    Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+
+    // System Logs
+    Route::get('logs', [SystemLogController::class, 'index'])->name('logs.index');
+
+    // Admin logout
+    Route::post('admin/logout', function (\Illuminate\Http\Request $request) {
+        $request->session()->forget('admin_authenticated');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/admin/login');
+    })->name('admin.logout');
+});

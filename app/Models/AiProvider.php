@@ -27,6 +27,7 @@ class AiProvider extends Model
         'is_active' => 'boolean',
         'is_fallback' => 'boolean',
         'temperature' => 'float',
+        'api_key' => 'encrypted',
     ];
 
     protected $hidden = [

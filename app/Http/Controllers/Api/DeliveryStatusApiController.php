@@ -39,6 +39,15 @@ class DeliveryStatusApiController extends Controller
 
     public function webhook(Request $request)
     {
+        // Verify webhook signature
+        $signature = $request->header('X-Webhook-Signature', '');
+        $payload = $request->all();
+        $webhookService = new \App\Services\Delivery\WebhookService();
+
+        if (! $webhookService->verifySignature($payload, $signature)) {
+            return response()->json(['error' => 'Invalid webhook signature.'], 403);
+        }
+
         $validated = $request->validate([
             'delivery_id' => 'required|integer|exists:delivery_logs,id',
             'status' => 'required|in:delivered,failed',

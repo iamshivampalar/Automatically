@@ -63,5 +63,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'api.auth' => \App\Http\Middleware\ApiAuthentication::class,
         'api.rate-limit' => \App\Http\Middleware\RateLimiting::class,
+        'admin.auth' => \App\Http\Middleware\AdminAuthentication::class,
     ];
 }

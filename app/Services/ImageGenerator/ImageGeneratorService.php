@@ -79,37 +79,37 @@ class ImageGeneratorService implements ImageGeneratorInterface
 
         // Title: Organization
         $orgName = $notification->organization ?? 'Government Organization';
-        imagestring($image, 5, 50, 30, strtoupper($orgName), $white);
+        $this->drawText($image, 5, 50, 30, strtoupper($orgName), $white, 16);
 
         // Recruitment name
         $recruitmentName = $notification->recruitment_name ?? 'Recruitment Notification';
-        imagestring($image, 5, 50, 120, $recruitmentName, $yellow);
+        $this->drawText($image, 5, 50, 120, $recruitmentName, $yellow, 16);
 
         // Vacancy count
         if (! empty($notification->vacancy_count)) {
             $vacancyText = "Total Vacancies: {$notification->vacancy_count}";
-            imagestring($image, 5, 50, 200, $vacancyText, $white);
+            $this->drawText($image, 5, 50, 200, $vacancyText, $white, 16);
         }
 
         // Important dates
         $dates = $notification->important_dates;
         if (is_array($dates)) {
             $yPos = 280;
-            imagestring($image, 4, 50, $yPos, 'Important Dates:', $yellow);
+            $this->drawText($image, 4, 50, $yPos, 'Important Dates:', $yellow, 14);
             $yPos += 30;
 
             if (! empty($dates['last_date'])) {
-                imagestring($image, 4, 50, $yPos, "Last Date: {$dates['last_date']}", $white);
+                $this->drawText($image, 4, 50, $yPos, "Last Date: {$dates['last_date']}", $white, 14);
                 $yPos += 25;
             }
             if (! empty($dates['exam_date'])) {
-                imagestring($image, 4, 50, $yPos, "Exam Date: {$dates['exam_date']}", $white);
+                $this->drawText($image, 4, 50, $yPos, "Exam Date: {$dates['exam_date']}", $white, 14);
             }
         }
 
         // Footer
         imagefilledrectangle($image, 0, 580, 1200, 630, $lightBlue);
-        imagestring($image, 3, 50, 595, 'ExamDuniya.com - Your Career Guide', $white);
+        $this->drawText($image, 3, 50, 595, 'ExamDuniya.com - Your Career Guide', $white, 12);
 
         return $image;
     }
@@ -127,19 +127,19 @@ class ImageGeneratorService implements ImageGeneratorInterface
 
         // Header
         imagefilledrectangle($image, 0, 0, 1200, 80, $lightGreen);
-        imagestring($image, 5, 50, 30, 'RESULT DECLARED', $bgColor);
+        $this->drawText($image, 5, 50, 30, 'RESULT DECLARED', $bgColor, 16);
 
         // Organization
         $orgName = $notification->organization ?? 'Organization';
-        imagestring($image, 5, 50, 120, strtoupper($orgName), $gold);
+        $this->drawText($image, 5, 50, 120, strtoupper($orgName), $gold, 16);
 
         // Recruitment name
         $name = $notification->recruitment_name ?? 'Exam Result';
-        imagestring($image, 5, 50, 180, $name, $white);
+        $this->drawText($image, 5, 50, 180, $name, $white, 16);
 
         // Footer
         imagefilledrectangle($image, 0, 580, 1200, 630, $lightGreen);
-        imagestring($image, 3, 50, 595, 'ExamDuniya.com - Check Your Result Now', $bgColor);
+        $this->drawText($image, 3, 50, 595, 'ExamDuniya.com - Check Your Result Now', $bgColor, 12);
 
         return $image;
     }
@@ -157,25 +157,25 @@ class ImageGeneratorService implements ImageGeneratorInterface
 
         // Header
         imagefilledrectangle($image, 0, 0, 1200, 80, $coral);
-        imagestring($image, 5, 50, 30, 'ADMIT CARD RELEASED', $white);
+        $this->drawText($image, 5, 50, 30, 'ADMIT CARD RELEASED', $white, 16);
 
         // Organization
         $orgName = $notification->organization ?? 'Organization';
-        imagestring($image, 5, 50, 120, strtoupper($orgName), $gold);
+        $this->drawText($image, 5, 50, 120, strtoupper($orgName), $gold, 16);
 
         // Recruitment name
         $name = $notification->recruitment_name ?? 'Admit Card';
-        imagestring($image, 5, 50, 180, $name, $white);
+        $this->drawText($image, 5, 50, 180, $name, $white, 16);
 
         // Exam date
         $dates = $notification->important_dates;
         if (is_array($dates) && ! empty($dates['exam_date'])) {
-            imagestring($image, 5, 50, 280, "Exam Date: {$dates['exam_date']}", $gold);
+            $this->drawText($image, 5, 50, 280, "Exam Date: {$dates['exam_date']}", $gold, 16);
         }
 
         // Footer
         imagefilledrectangle($image, 0, 580, 1200, 630, $coral);
-        imagestring($image, 3, 50, 595, 'ExamDuniya.com - Download Your Admit Card', $white);
+        $this->drawText($image, 3, 50, 595, 'ExamDuniya.com - Download Your Admit Card', $white, 12);
 
         return $image;
     }
@@ -193,27 +193,63 @@ class ImageGeneratorService implements ImageGeneratorInterface
 
         // Header
         imagefilledrectangle($image, 0, 0, 1200, 80, $lavender);
-        imagestring($image, 5, 50, 30, 'ANSWER KEY RELEASED', $bgColor);
+        $this->drawText($image, 5, 50, 30, 'ANSWER KEY RELEASED', $bgColor, 16);
 
         // Organization
         $orgName = $notification->organization ?? 'Organization';
-        imagestring($image, 5, 50, 120, strtoupper($orgName), $gold);
+        $this->drawText($image, 5, 50, 120, strtoupper($orgName), $gold, 16);
 
         // Recruitment name
         $name = $notification->recruitment_name ?? 'Answer Key';
-        imagestring($image, 5, 50, 180, $name, $white);
+        $this->drawText($image, 5, 50, 180, $name, $white, 16);
 
         // Objection dates
         $dates = $notification->important_dates;
         if (is_array($dates) && ! empty($dates['last_date'])) {
-            imagestring($image, 5, 50, 280, "Last Date for Objection: {$dates['last_date']}", $gold);
+            $this->drawText($image, 5, 50, 280, "Last Date for Objection: {$dates['last_date']}", $gold, 16);
         }
 
         // Footer
         imagefilledrectangle($image, 0, 580, 1200, 630, $lavender);
-        imagestring($image, 3, 50, 595, 'ExamDuniya.com - Check Answer Key & Raise Objections', $bgColor);
+        $this->drawText($image, 3, 50, 595, 'ExamDuniya.com - Check Answer Key & Raise Objections', $bgColor, 12);
 
         return $image;
+    }
+
+    private function drawText(\GdImage $image, int $font, int $x, int $y, string $text, int $color, float $ttfSize = 14): void
+    {
+        $fontPath = $this->findTtfFont();
+
+        if ($fontPath !== null) {
+            // Use imagettftext for Unicode/Devanagari support
+            // TTF y-coordinate is baseline, not top-left; adjust accordingly
+            $adjustedY = $y + (int) ($ttfSize * 1.2);
+            imagettftext($image, $ttfSize, 0, $x, $adjustedY, $color, $fontPath, $text);
+        } else {
+            // Fallback to imagestring (ASCII only, limited font sizes 1-5)
+            imagestring($image, $font, $x, $y, $text, $color);
+        }
+    }
+
+    private function findTtfFont(): ?string
+    {
+        // Check common font paths for TTF fonts that support Devanagari/Unicode
+        $fontPaths = [
+            storage_path('app/fonts/NotoSans-Regular.ttf'),
+            storage_path('app/fonts/DejaVuSans.ttf'),
+            '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf',
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+            '/usr/share/fonts/TTF/DejaVuSans.ttf',
+            '/usr/share/fonts/noto/NotoSans-Regular.ttf',
+        ];
+
+        foreach ($fontPaths as $path) {
+            if (file_exists($path)) {
+                return $path;
+            }
+        }
+
+        return null;
     }
 
     private function generateFilePath(ProcessedNotification $notification, string $type): string

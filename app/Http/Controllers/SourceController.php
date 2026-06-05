@@ -93,7 +93,7 @@ class SourceController extends Controller
 
     public function test(Source $source)
     {
-        dispatch(new \App\Jobs\CrawlSourceJob($source->id));
+        dispatch(new \App\Jobs\CrawlSourceJob($source));
 
         return redirect()->back()->with('success', 'Test crawl dispatched for source: ' . $source->name);
     }

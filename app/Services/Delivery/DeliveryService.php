@@ -78,7 +78,21 @@ class DeliveryService implements DeliveryInterface
 
     public function retry(DeliveryLog $log): DeliveryLog
     {
+        $maxRetries = (int) config('delivery.max_retries', 5);
         $attempts = $log->attempts + 1;
+
+        // Check if max retries exceeded
+        if ($attempts > $maxRetries) {
+            $log->update([
+                'status' => 'failed',
+                'attempts' => $attempts,
+                'next_retry_at' => null,
+            ]);
+
+            $log->processedNotification?->update(['status' => 'failed']);
+
+            return $log;
+        }
 
         try {
             $response = $this->sendRequest(

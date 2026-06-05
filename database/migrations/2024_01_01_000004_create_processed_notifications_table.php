@@ -30,7 +30,7 @@ return new class extends Migration
             $table->string('ai_provider_used')->nullable();
             $table->string('ai_model_used')->nullable();
             $table->decimal('ai_confidence_score', 5, 2)->nullable();
-            $table->enum('status', ['draft', 'reviewed', 'approved', 'rejected', 'delivered', 'failed']);
+            $table->enum('status', ['draft', 'reviewed', 'approved', 'rejected', 'delivering', 'delivered', 'failed']);
             $table->boolean('is_duplicate')->default(false);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();

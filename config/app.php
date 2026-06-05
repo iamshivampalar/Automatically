@@ -88,4 +88,15 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Password
+    |--------------------------------------------------------------------------
+    |
+    | Password for accessing the admin dashboard. Set this in your .env file.
+    |
+    */
+
+    'admin_password' => env('ADMIN_PASSWORD', ''),
+
 ];

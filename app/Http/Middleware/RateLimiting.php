@@ -10,37 +10,39 @@ use Symfony\Component\HttpFoundation\Response;
 class RateLimiting
 {
     protected int $maxRequests = 60;
-    protected int $decayMinutes = 1;
+    protected int $decaySeconds = 60;
 
     public function handle(Request $request, Closure $next): Response
     {
         $key = 'rate_limit:' . $request->ip();
         $maxRequests = $this->maxRequests;
-        $decaySeconds = $this->decayMinutes * 60;
 
-        $currentCount = (int) Cache::get($key, 0);
+        // Use atomic increment - Cache::add only succeeds if key doesn't exist
+        $added = Cache::add($key, 0, $this->decaySeconds);
 
-        if ($currentCount >= $maxRequests) {
+        // Atomically increment the counter
+        $currentCount = Cache::increment($key);
+
+        // If increment returned false or failed, allow the request through gracefully
+        if ($currentCount === false) {
+            return $next($request);
+        }
+
+        if ($currentCount > $maxRequests) {
             return response()->json([
                 'error' => 'Too Many Requests',
                 'message' => 'Rate limit exceeded. Please try again later.',
             ], 429)->withHeaders([
                 'X-RateLimit-Limit' => $maxRequests,
                 'X-RateLimit-Remaining' => 0,
-                'Retry-After' => $decaySeconds,
+                'Retry-After' => $this->decaySeconds,
             ]);
-        }
-
-        if ($currentCount === 0) {
-            Cache::put($key, 1, $decaySeconds);
-        } else {
-            Cache::increment($key);
         }
 
         $response = $next($request);
 
         $response->headers->set('X-RateLimit-Limit', (string) $maxRequests);
-        $response->headers->set('X-RateLimit-Remaining', (string) max(0, $maxRequests - $currentCount - 1));
+        $response->headers->set('X-RateLimit-Remaining', (string) max(0, $maxRequests - $currentCount));
 
         return $response;
     }
