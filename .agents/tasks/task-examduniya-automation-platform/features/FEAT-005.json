@@ -1,0 +1,49 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Create all HTTP Controllers, Form Requests (validation), API Resources, and route definitions. This includes the admin dashboard controller, CRUD controllers for all modules, and the API delivery endpoints that ExamDuniya consumes.",
+  "status": "pending",
+  "steps": [
+    "Create app/Http/Controllers/Controller.php base controller",
+    "Create app/Http/Controllers/DashboardController.php: index method returning stats (total sources, active sources, today's crawls, new notifications, sent notifications, failed jobs, queue status, AI usage, delivery status)",
+    "Create app/Http/Controllers/SourceController.php: full CRUD (index, create, store, show, edit, update, destroy), plus enable/disable/test actions",
+    "Create app/Http/Controllers/CrawlController.php: index (crawl logs list), trigger (manual crawl), show (crawl detail)",
+    "Create app/Http/Controllers/NotificationController.php: index, show, approve, reject, edit, update for draft review system",
+    "Create app/Http/Controllers/AiProviderController.php: CRUD for AI providers, usage statistics view",
+    "Create app/Http/Controllers/DeliveryController.php: index (delivery logs), retry, show",
+    "Create app/Http/Controllers/SettingController.php: index, update for system settings",
+    "Create app/Http/Controllers/SystemLogController.php: index with filtering by level/category/date",
+    "Create app/Http/Controllers/Api/NotificationApiController.php: REST API endpoints (index, show) for ExamDuniya to consume processed notifications",
+    "Create app/Http/Controllers/Api/SourceApiController.php: REST API for sources",
+    "Create app/Http/Controllers/Api/DeliveryStatusApiController.php: API for delivery status checking",
+    "Create app/Http/Controllers/Api/AiUsageApiController.php: API for AI usage statistics",
+    "Create app/Http/Requests/StoreSourceRequest.php with validation rules for creating sources",
+    "Create app/Http/Requests/UpdateSourceRequest.php with validation rules for updating sources",
+    "Create app/Http/Requests/StoreAiProviderRequest.php with validation rules",
+    "Create app/Http/Requests/UpdateSettingRequest.php with validation rules",
+    "Create app/Http/Resources/NotificationResource.php: API resource transformer for processed notifications",
+    "Create app/Http/Resources/SourceResource.php: API resource transformer",
+    "Create app/Http/Resources/DeliveryLogResource.php: API resource transformer",
+    "Create app/Http/Middleware/ApiAuthentication.php: validates API tokens for external API access",
+    "Create app/Http/Middleware/RateLimiting.php: rate limiting for API endpoints",
+    "Update routes/web.php with all admin panel routes (grouped under auth middleware)",
+    "Update routes/api.php with all API routes (grouped under api-auth middleware with rate limiting)"
+  ],
+  "acceptance_criteria": [
+    "All controller files exist and follow Laravel resource controller conventions",
+    "Form Request classes define proper rules() and authorize() methods",
+    "API Resource classes define proper toArray() transformations",
+    "routes/web.php defines routes for all admin modules",
+    "routes/api.php defines REST routes for external API access",
+    "Custom middleware classes exist for API auth and rate limiting",
+    "All PHP files pass syntax check"
+  ],
+  "verification": [
+    "find app/Http -name '*.php' | xargs -I {} php -l {}",
+    "php -l routes/web.php",
+    "php -l routes/api.php",
+    "find app/Http/Controllers -name '*.php' | wc -l should show 12+ files"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

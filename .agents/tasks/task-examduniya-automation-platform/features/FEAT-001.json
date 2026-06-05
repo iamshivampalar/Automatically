@@ -1,0 +1,43 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the complete Laravel project skeleton including bootstrap, configuration, service providers, routing, and the artisan CLI entry point. This establishes the foundation that all other features build upon.",
+  "status": "in_progress",
+  "steps": [
+    "Create composer.json with project metadata and PSR-4 autoload configuration for App namespace",
+    "Create the artisan CLI entry point at /projects/sandbox/Automatically/artisan",
+    "Create public/index.php as the web entry point",
+    "Create bootstrap/app.php with application bootstrapping (Laravel 11 style)",
+    "Create bootstrap/providers.php listing service providers",
+    "Create app/Http/Kernel.php with middleware stack",
+    "Create app/Console/Kernel.php with scheduled commands",
+    "Create app/Exceptions/Handler.php for exception handling",
+    "Create app/Providers/AppServiceProvider.php",
+    "Create app/Providers/RouteServiceProvider.php",
+    "Create config/app.php, config/database.php, config/queue.php, config/cache.php, config/logging.php, config/auth.php, config/services.php, config/filesystems.php, config/mail.php, config/session.php, config/cors.php",
+    "Create .env.example with all environment variables for MySQL, Redis, queue, AI providers, API keys",
+    "Create routes/web.php and routes/api.php with basic structure",
+    "Create routes/console.php for artisan closures",
+    "Create storage directory structure: storage/app/public, storage/framework/cache, storage/framework/sessions, storage/framework/views, storage/logs",
+    "Create database/migrations/.gitkeep, database/seeders/DatabaseSeeder.php, database/factories/.gitkeep",
+    "Create resources/views/welcome.blade.php as a minimal dashboard placeholder view",
+    "Create .gitignore for Laravel project"
+  ],
+  "acceptance_criteria": [
+    "All standard Laravel directories exist (app, config, database, routes, resources, storage, public, bootstrap)",
+    "composer.json is valid JSON with PSR-4 autoload for App namespace",
+    "All PHP files pass syntax check (php -l)",
+    ".env.example contains configuration for database, queue, AI providers, and API delivery"
+  ],
+  "verification": [
+    "php -l artisan",
+    "php -l public/index.php",
+    "php -l bootstrap/app.php",
+    "php -l config/app.php",
+    "php -l config/database.php",
+    "php -l routes/api.php",
+    "find . -name '*.php' -not -path './.git/*' | head -20 | xargs -I {} php -l {}"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

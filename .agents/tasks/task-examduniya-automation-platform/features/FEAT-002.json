@@ -1,0 +1,35 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Create all database migrations for the platform's 13+ tables: sources, crawl_logs, raw_notifications, processed_notifications, duplicates, ai_providers, ai_usage_logs, generated_images, delivery_logs, api_tokens, settings, system_logs, and the Laravel jobs table. Each migration must define comprehensive columns reflecting real-world recruitment data needs.",
+  "status": "pending",
+  "steps": [
+    "Create migration for sources table: id, name, url, type (enum: website/rss/xml_sitemap/pdf/government_portal/university), crawl_frequency (minutes), is_active, last_crawled_at, crawl_rules (JSON for source-specific config), retry_count, max_retries, created_at, updated_at, deleted_at (soft delete)",
+    "Create migration for crawl_logs table: id, source_id (FK), status (enum: pending/running/completed/failed), urls_found, urls_processed, errors_count, error_details (JSON), started_at, completed_at, created_at",
+    "Create migration for raw_notifications table: id, source_id (FK), crawl_log_id (FK), url, url_hash (unique index for dedup), raw_content (longText), content_type, file_path (nullable for PDFs), status (enum: pending/processing/processed/failed), created_at, updated_at",
+    "Create migration for processed_notifications table: id, raw_notification_id (FK), recruitment_name, organization, advertisement_number, vacancy_count, qualification (text), age_limit, salary, application_fee (JSON), important_dates (JSON), selection_process (text), official_website, apply_online_link, notification_pdf_link, ai_provider_used, ai_model_used, ai_confidence_score, status (enum: draft/reviewed/approved/rejected/delivered/failed), is_duplicate, published_at, created_at, updated_at, deleted_at",
+    "Create migration for duplicates table: id, processed_notification_id (FK), original_notification_id (FK), detection_level (enum: url_hash/notification_number/name_organization/content_similarity), similarity_score, created_at",
+    "Create migration for ai_providers table: id, name, provider (enum: openai/gemini/claude/openrouter), api_key (encrypted), model, is_active, is_fallback, priority, max_tokens, temperature, rate_limit_per_minute, created_at, updated_at",
+    "Create migration for ai_usage_logs table: id, ai_provider_id (FK), raw_notification_id (FK), request_tokens, response_tokens, total_tokens, cost_estimate, response_time_ms, status (enum: success/failed/timeout), error_message, created_at",
+    "Create migration for generated_images table: id, processed_notification_id (FK), image_type (enum: recruitment_banner/result_banner/admit_card_banner/answer_key_banner), file_path, file_size, generation_params (JSON), created_at",
+    "Create migration for delivery_logs table: id, processed_notification_id (FK), endpoint_url, method, request_payload (JSON), response_code, response_body (text), status (enum: pending/delivered/failed/retrying), attempts, next_retry_at, delivered_at, created_at",
+    "Create migration for api_tokens table: id, name, token (hashed, unique), abilities (JSON), last_used_at, expires_at, is_active, created_at, updated_at",
+    "Create migration for settings table: id, group, key, value (text), type (enum: string/integer/boolean/json), description, created_at, updated_at with unique index on group+key",
+    "Create migration for system_logs table: id, level (enum: info/warning/error/critical), category (enum: crawl/api/ai/queue/system), message (text), context (JSON), created_at with index on level+category+created_at",
+    "Create migration for Laravel jobs table: id, queue, payload (longText), attempts, reserved_at, available_at, created_at",
+    "Create migration for failed_jobs table: id, uuid (unique), connection, queue, payload (longText), exception (longText), failed_at"
+  ],
+  "acceptance_criteria": [
+    "All migration files exist in database/migrations/ with proper timestamps",
+    "All PHP files pass syntax check",
+    "Migrations follow Laravel conventions (Blueprint, Schema facade)",
+    "All foreign key relationships are properly defined",
+    "Proper indexes are defined for frequently queried columns"
+  ],
+  "verification": [
+    "find database/migrations -name '*.php' | xargs -I {} php -l {}",
+    "find database/migrations -name '*.php' | wc -l should show 14+ files"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

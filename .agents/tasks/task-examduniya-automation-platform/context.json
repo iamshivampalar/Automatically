@@ -1,0 +1,29 @@
+{
+  "project_type": "PHP Laravel AI Automation Platform",
+  "language": "PHP 8.4",
+  "build_system": "Manual Laravel structure (no Composer network access). All files created by hand.",
+  "test_framework": "PHPUnit (bundled manually)",
+  "build_command": "php artisan --version (validate framework loads)",
+  "test_command": "php artisan test (once PHPUnit is set up)",
+  "verification_instructions": "1. Run php artisan --version to confirm framework boots. 2. Run php -l on key files for syntax validation. 3. Run php artisan route:list to confirm routes registered.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "All files created manually. No composer install or npm install possible due to INTEGRATIONS_ONLY network mode.",
+  "environment_constraints": "INTEGRATIONS_ONLY network - NO external package downloads. Cannot run composer install, npm install, or any network-fetching commands. Must write all Laravel framework files, application code, configs, and migrations by hand. PHP 8.4 available via mise. Composer 2.9 installed but cannot reach Packagist.",
+  "contribution_requirements": "Production-ready code. No demo/mock/placeholder data. Clean modular architecture. Fully documented code.",
+  "key_patterns": "Laravel MVC pattern. Models in app/Models, Controllers in app/Http/Controllers, Migrations in database/migrations. Service classes in app/Services. Jobs in app/Jobs. API routes in routes/api.php.",
+  "relevant_files": [
+    "artisan",
+    "composer.json",
+    "config/app.php",
+    "config/database.php",
+    "routes/web.php",
+    "routes/api.php",
+    "app/Http/Kernel.php",
+    "app/Models/*.php",
+    "app/Http/Controllers/*.php",
+    "app/Services/*.php",
+    "app/Jobs/*.php",
+    "database/migrations/*.php"
+  ],
+  "directory_structure": "Standard Laravel 11 structure: app/ (Models, Http, Services, Jobs), config/, database/migrations/, routes/, resources/views/, storage/, public/, bootstrap/"
+}

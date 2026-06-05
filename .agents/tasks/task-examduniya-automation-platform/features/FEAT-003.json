@@ -1,0 +1,39 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Create all Eloquent Models with relationships, casts, fillable attributes, and scopes for every database table. Also create the base service classes and interfaces that define the platform's service layer architecture.",
+  "status": "pending",
+  "steps": [
+    "Create app/Models/Source.php with: relationships (crawlLogs, rawNotifications), casts (crawl_rules as array, is_active as boolean, last_crawled_at as datetime), scopes (active, byType, dueForCrawl), soft deletes",
+    "Create app/Models/CrawlLog.php with: relationships (source, rawNotifications), casts (error_details as array, started_at/completed_at as datetime), scopes (successful, failed, recent)",
+    "Create app/Models/RawNotification.php with: relationships (source, crawlLog, processedNotification), scopes (pending, unprocessed)",
+    "Create app/Models/ProcessedNotification.php with: relationships (rawNotification, duplicates, generatedImages, deliveryLogs), casts (application_fee/important_dates as array, is_duplicate as boolean, published_at as datetime), scopes (approved, pending, delivered, draft), soft deletes",
+    "Create app/Models/Duplicate.php with: relationships (processedNotification, originalNotification)",
+    "Create app/Models/AiProvider.php with: relationships (usageLogs), casts (is_active/is_fallback as boolean), hidden (api_key), scopes (active, byProvider, fallback)",
+    "Create app/Models/AiUsageLog.php with: relationships (aiProvider, rawNotification), casts (cost_estimate as float)",
+    "Create app/Models/GeneratedImage.php with: relationships (processedNotification), casts (generation_params as array)",
+    "Create app/Models/DeliveryLog.php with: relationships (processedNotification), casts (request_payload as array, next_retry_at/delivered_at as datetime), scopes (pending, failed, delivered)",
+    "Create app/Models/ApiToken.php with: casts (abilities as array, is_active as boolean, last_used_at/expires_at as datetime), hidden (token), scopes (active, valid)",
+    "Create app/Models/Setting.php with: casts based on type field, scopes (byGroup), static helper methods (get, set)",
+    "Create app/Models/SystemLog.php with: casts (context as array), scopes (byLevel, byCategory, recent)",
+    "Create app/Contracts/CrawlerInterface.php defining crawl(Source $source) method",
+    "Create app/Contracts/AiProcessorInterface.php defining process(RawNotification $notification) method",
+    "Create app/Contracts/DeliveryInterface.php defining deliver(ProcessedNotification $notification) method",
+    "Create app/Contracts/DuplicateDetectorInterface.php defining isDuplicate(RawNotification $notification) method",
+    "Create app/Contracts/ImageGeneratorInterface.php defining generate(ProcessedNotification $notification, string $type) method"
+  ],
+  "acceptance_criteria": [
+    "All 12 model files exist in app/Models/",
+    "All 5 interface files exist in app/Contracts/",
+    "All models define proper $fillable, $casts, and relationships",
+    "All PHP files pass syntax check",
+    "Models use proper Laravel conventions (camelCase methods, snake_case columns)"
+  ],
+  "verification": [
+    "find app/Models -name '*.php' | xargs -I {} php -l {}",
+    "find app/Contracts -name '*.php' | xargs -I {} php -l {}",
+    "find app/Models -name '*.php' | wc -l should show 12 files"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

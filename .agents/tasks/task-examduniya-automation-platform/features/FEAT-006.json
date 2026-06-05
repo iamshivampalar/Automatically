@@ -1,0 +1,41 @@
+{
+  "id": "FEAT-006",
+  "type": "feat",
+  "description": "Create all queued Jobs (for background processing), Console Commands (for cron scheduling), and Event/Listener pairs. This implements the queue-based processing architecture and scheduled automation.",
+  "status": "pending",
+  "steps": [
+    "Create app/Jobs/CrawlSourceJob.php: dispatched per source, calls CrawlerService, handles retries (3 attempts, exponential backoff), logs results",
+    "Create app/Jobs/ProcessNotificationJob.php: takes raw notification, calls AiProcessorService, runs DuplicateDetectorService, stores ProcessedNotification",
+    "Create app/Jobs/GenerateImageJob.php: takes processed notification, calls ImageGeneratorService, stores result",
+    "Create app/Jobs/DeliverNotificationJob.php: takes approved notification, calls DeliveryService, handles retry logic with backoff",
+    "Create app/Jobs/CleanupLogsJob.php: removes old logs beyond retention period from system_logs, crawl_logs, ai_usage_logs",
+    "Create app/Console/Commands/CrawlSourcesCommand.php: artisan command 'crawl:sources' that dispatches CrawlSourceJob for all active sources due for crawling",
+    "Create app/Console/Commands/ProcessNotificationsCommand.php: artisan command 'notifications:process' that dispatches ProcessNotificationJob for pending raw notifications",
+    "Create app/Console/Commands/GenerateImagesCommand.php: artisan command 'images:generate' that dispatches GenerateImageJob for approved notifications without images",
+    "Create app/Console/Commands/DeliverNotificationsCommand.php: artisan command 'notifications:deliver' that dispatches DeliverNotificationJob for approved/ready notifications",
+    "Create app/Console/Commands/CleanupLogsCommand.php: artisan command 'logs:cleanup' that dispatches CleanupLogsJob",
+    "Create app/Console/Commands/SystemHealthCommand.php: artisan command 'system:health' that checks queue status, database connectivity, storage space",
+    "Update app/Console/Kernel.php schedule() method to register all cron commands with appropriate frequencies",
+    "Create app/Events/NotificationProcessed.php event",
+    "Create app/Events/NotificationDelivered.php event",
+    "Create app/Events/CrawlCompleted.php event",
+    "Create app/Listeners/LogNotificationProcessed.php listener",
+    "Create app/Listeners/LogNotificationDelivered.php listener",
+    "Create app/Listeners/UpdateSourceAfterCrawl.php listener"
+  ],
+  "acceptance_criteria": [
+    "All 5 Job classes implement ShouldQueue with proper retry/backoff configuration",
+    "All 6 Console Commands are registered and have proper signatures and descriptions",
+    "Kernel.php schedule() method registers all commands with cron frequencies",
+    "Events and Listeners follow Laravel conventions",
+    "All PHP files pass syntax check"
+  ],
+  "verification": [
+    "find app/Jobs -name '*.php' | xargs -I {} php -l {}",
+    "find app/Console -name '*.php' | xargs -I {} php -l {}",
+    "find app/Events -name '*.php' | xargs -I {} php -l {}",
+    "find app/Listeners -name '*.php' | xargs -I {} php -l {}"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

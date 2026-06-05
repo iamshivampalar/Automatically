@@ -1,0 +1,36 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Create the core service layer implementing the platform's business logic: Crawl Engine, AI Extraction Engine, Duplicate Detection Engine, Image Generation service, and API Delivery Engine. Each service implements its corresponding interface.",
+  "status": "pending",
+  "steps": [
+    "Create app/Services/Crawler/CrawlerService.php implementing CrawlerInterface: orchestrates crawling a source, delegates to type-specific crawlers, creates CrawlLog entries, handles retries",
+    "Create app/Services/Crawler/WebCrawler.php: fetches HTML from website URLs, extracts links, downloads content",
+    "Create app/Services/Crawler/RssCrawler.php: parses RSS/Atom feeds, extracts entries",
+    "Create app/Services/Crawler/SitemapCrawler.php: parses XML sitemaps, extracts URLs",
+    "Create app/Services/Crawler/PdfCrawler.php: downloads PDFs, extracts text content",
+    "Create app/Services/AiProcessor/AiProcessorService.php implementing AiProcessorInterface: selects active AI provider, sends prompt with raw content, parses structured JSON response, handles fallback to secondary provider",
+    "Create app/Services/AiProcessor/Providers/OpenAiProvider.php: formats requests for OpenAI API, handles response parsing",
+    "Create app/Services/AiProcessor/Providers/GeminiProvider.php: formats requests for Google Gemini API",
+    "Create app/Services/AiProcessor/Providers/ClaudeProvider.php: formats requests for Anthropic Claude API",
+    "Create app/Services/AiProcessor/Providers/OpenRouterProvider.php: formats requests for OpenRouter API",
+    "Create app/Services/AiProcessor/PromptBuilder.php: builds extraction prompts with required field definitions for recruitment data",
+    "Create app/Services/DuplicateDetector/DuplicateDetectorService.php implementing DuplicateDetectorInterface: runs all 4 levels of duplicate detection (URL hash, notification number, name+org, content similarity)",
+    "Create app/Services/ImageGenerator/ImageGeneratorService.php implementing ImageGeneratorInterface: generates recruitment banners based on notification type, stores in storage/app/public/images",
+    "Create app/Services/Delivery/DeliveryService.php implementing DeliveryInterface: sends processed notifications to ExamDuniya API, handles authentication (Bearer token), retries failed deliveries, logs responses",
+    "Create app/Services/Delivery/WebhookService.php: handles webhook callbacks from ExamDuniya"
+  ],
+  "acceptance_criteria": [
+    "All service files exist under app/Services/ in organized subdirectories",
+    "Each service implements its corresponding interface from app/Contracts/",
+    "AI provider classes follow a consistent pattern with sendRequest/parseResponse methods",
+    "Duplicate detection implements all 4 levels as described",
+    "All PHP files pass syntax check"
+  ],
+  "verification": [
+    "find app/Services -name '*.php' | xargs -I {} php -l {}",
+    "find app/Services -name '*.php' | wc -l should show 15 files"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

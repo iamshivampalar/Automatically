@@ -1,0 +1,43 @@
+{
+  "id": "FEAT-007",
+  "type": "feat",
+  "description": "Create Blade views for the admin dashboard and all management modules. Create the main layout, navigation, and module-specific views. Also add config files for AI services and delivery, and ensure the complete .env.example covers all settings.",
+  "status": "pending",
+  "steps": [
+    "Create resources/views/layouts/app.blade.php: main layout with sidebar navigation (Dashboard, Sources, Crawl Logs, Notifications, AI Providers, Delivery, Settings, System Logs), header, content area. Use Tailwind CSS via CDN link.",
+    "Create resources/views/dashboard/index.blade.php: stats cards (Total Sources, Active Sources, Today's Crawls, New Notifications, Sent Notifications, Failed Jobs), queue status table, recent activity feed",
+    "Create resources/views/sources/index.blade.php: table listing all sources with status, type, frequency, last crawl, actions (edit/delete/enable/disable/test)",
+    "Create resources/views/sources/create.blade.php: form for adding new source (name, URL, type dropdown, frequency, crawl rules JSON editor)",
+    "Create resources/views/sources/edit.blade.php: form for editing source",
+    "Create resources/views/sources/show.blade.php: source detail with recent crawl history",
+    "Create resources/views/notifications/index.blade.php: table of processed notifications with status badges, filtering, bulk actions",
+    "Create resources/views/notifications/show.blade.php: full notification detail view with all extracted fields, approve/reject buttons",
+    "Create resources/views/notifications/edit.blade.php: edit form for manual corrections before approval",
+    "Create resources/views/ai-providers/index.blade.php: list AI providers with usage stats",
+    "Create resources/views/ai-providers/create.blade.php: form to add AI provider (name, provider type, API key, model, priority, fallback toggle)",
+    "Create resources/views/delivery/index.blade.php: delivery log table with status, response codes, retry actions",
+    "Create resources/views/settings/index.blade.php: grouped settings form (general, crawling, AI, delivery, retention)",
+    "Create resources/views/logs/index.blade.php: system logs with filtering by level, category, date range",
+    "Create config/ai.php: configuration for AI providers (default provider, timeout, retry settings, prompt templates path)",
+    "Create config/delivery.php: configuration for API delivery (endpoint URL, auth method, retry attempts, timeout)",
+    "Create config/crawling.php: configuration for crawl engine (user agent, timeout, concurrent limit, retry settings)",
+    "Ensure .env.example has all variables: DB, QUEUE, REDIS, AI provider keys, delivery endpoint, crawl settings"
+  ],
+  "acceptance_criteria": [
+    "All Blade view files exist in proper subdirectories under resources/views/",
+    "Layout includes navigation links to all admin modules",
+    "All forms include CSRF tokens (@csrf directive)",
+    "Config files define proper return arrays with env() helper usage",
+    "All PHP config files pass syntax check",
+    ".env.example is comprehensive with comments for each section"
+  ],
+  "verification": [
+    "find resources/views -name '*.blade.php' | wc -l should show 14+ files",
+    "find config -name '*.php' | xargs -I {} php -l {}",
+    "php -l config/ai.php",
+    "php -l config/delivery.php",
+    "php -l config/crawling.php"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
