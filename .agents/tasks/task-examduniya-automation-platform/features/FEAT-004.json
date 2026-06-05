@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Create the core service layer implementing the platform's business logic: Crawl Engine, AI Extraction Engine, Duplicate Detection Engine, Image Generation service, and API Delivery Engine. Each service implements its corresponding interface.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/Services/Crawler/CrawlerService.php implementing CrawlerInterface: orchestrates crawling a source, delegates to type-specific crawlers, creates CrawlLog entries, handles retries",
     "Create app/Services/Crawler/WebCrawler.php: fetches HTML from website URLs, extracts links, downloads content",
