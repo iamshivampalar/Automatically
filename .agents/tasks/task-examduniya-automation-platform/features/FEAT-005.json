@@ -2,7 +2,7 @@
   "id": "FEAT-005",
   "type": "feat",
   "description": "Create all HTTP Controllers, Form Requests (validation), API Resources, and route definitions. This includes the admin dashboard controller, CRUD controllers for all modules, and the API delivery endpoints that ExamDuniya consumes.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/Http/Controllers/Controller.php base controller",
     "Create app/Http/Controllers/DashboardController.php: index method returning stats (total sources, active sources, today's crawls, new notifications, sent notifications, failed jobs, queue status, AI usage, delivery status)",
