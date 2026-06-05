@@ -1,0 +1,38 @@
+{
+  "id": "FEAT-008",
+  "type": "fix",
+  "description": "Address all 12 issues identified in the code review: fix critical runtime crashes (CrawlSourceJob type mismatch, WebCrawler missing raw_content, missing service container bindings), security issues (unauthenticated admin, plaintext API keys, webhook verification, rate limiter race condition), and behavioral bugs (delivery re-dispatch loop, no retry cap, SystemLog timestamps, image generation Unicode).",
+  "status": "in_progress",
+  "steps": [
+    "Fix CrawlSourceJob dispatch calls in SourceController::test() and CrawlController::trigger() to pass Source model directly instead of $source->id",
+    "Fix WebCrawler to fetch actual page content for each discovered URL and store it in raw_content",
+    "Add service container bindings in AppServiceProvider for all interfaces",
+    "Create AdminAuthentication middleware and apply to all web routes",
+    "Update AiProvider model to use encrypted cast for api_key",
+    "Add signature verification to DeliveryStatusApiController::webhook()",
+    "Fix RateLimiting middleware to use atomic cache operations",
+    "Fix delivery re-dispatch loop by adding delivering status and updating scopeReadyForDelivery",
+    "Add max retry cap in DeliveryService::retry()",
+    "Fix SystemLog timestamps by explicitly setting created_at",
+    "Update ImageGeneratorService to use imagettftext with fallback to imagestring",
+    "Update processed_notifications migration to include delivering status"
+  ],
+  "acceptance_criteria": [
+    "All PHP files pass syntax check",
+    "CrawlSourceJob receives Source model, not integer",
+    "WebCrawler stores fetched page content in raw_content",
+    "AppServiceProvider binds all 5 interfaces to implementations",
+    "AdminAuthentication middleware protects web routes",
+    "AiProvider uses encrypted cast for api_key",
+    "Webhook endpoint verifies signature before processing",
+    "RateLimiting uses atomic cache increment",
+    "DeliverNotificationsCommand marks notifications as delivering before dispatch",
+    "DeliveryService::retry() checks max retry cap",
+    "SystemLog::log() explicitly sets created_at"
+  ],
+  "verification": [
+    "find . -name '*.php' -not -path './.git/*' -not -path './.agents/*' | xargs -I {} php -l {} 2>&1 | grep -v 'No syntax errors'"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}
